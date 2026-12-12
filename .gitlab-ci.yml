@@ -150,12 +150,12 @@ stylelint:
     # field storage machine names are per-entity-type, not per-bundle.
     - php $CI_PROJECT_DIR/vendor/bin/dr recipe:apply $CI_PROJECT_DIR/$_WEB_ROOT/core/recipes/page_content_type -n
     # ── Module install ──────────────────────────────────────────────────────
-    - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webreleases -n
+    - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webreleases --yes
     - php $CI_PROJECT_DIR/vendor/bin/dr cache:rebuild
     # The Update Manager can show "There is a security update available for your version of Drupal" as an
     # error message on admin pages, which the message steps of the suite would read. The suite does not use
     # the Update Manager.
-    - php $CI_PROJECT_DIR/vendor/bin/dr ex:uninstall update -n
+    - php $CI_PROJECT_DIR/vendor/bin/dr ex:uninstall update --yes
     # ── Test accounts (cucumber.js worldParameters.users) ───────────────────
     # The suite never creates or deletes an account: the site build does.
     - php $CI_PROJECT_DIR/vendor/bin/dr user:create "$DRUPAL_EDITOR_USER" --mail="$DRUPAL_EDITOR_MAIL" --password="$DRUPAL_EDITOR_PASS"
