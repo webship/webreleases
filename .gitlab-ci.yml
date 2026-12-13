@@ -129,8 +129,6 @@ stylelint:
     # theme; the suite reads the classic front end: Olivero, with a Basic page as the front page.
     - php $CI_PROJECT_DIR/vendor/bin/dr ex:install olivero --yes
     - php $CI_PROJECT_DIR/vendor/bin/dr config:set system.theme default olivero -n
-    # Standard no longer ships the /node front page view: open on a published Basic page.
-    - php $CI_PROJECT_DIR/vendor/bin/dr php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # `dr install` names the first account admin; give it the suite's name.
     - php $CI_PROJECT_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername(getenv("DRUPAL_ADMIN_USER")); $u->setEmail(getenv("DRUPAL_ADMIN_MAIL")); $u->save();'
     # ── Webpage module compatibility ────────────────────────────────────────
@@ -167,6 +165,9 @@ stylelint:
     - php $CI_PROJECT_DIR/vendor/bin/dr user:create "$DRUPAL_EDITOR_USER" --mail="$DRUPAL_EDITOR_MAIL" --password="$DRUPAL_EDITOR_PASS"
     - php $CI_PROJECT_DIR/vendor/bin/dr user:role:add content_editor "$DRUPAL_EDITOR_USER"
     - php $CI_PROJECT_DIR/vendor/bin/dr user:create "$DRUPAL_AUTHENTICATED_USER" --mail="$DRUPAL_AUTHENTICATED_MAIL" --password="$DRUPAL_AUTHENTICATED_PASS"
+    # Standard on Drupal 11.5 has no content types and no /node view: open on a published
+    # Basic page, made last so the content of the build keeps its IDs.
+    - php $CI_PROJECT_DIR/vendor/bin/dr php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # `dr install` builds a SQLite site: Apache must own its database file.
     - chown -R www-data:www-data $CI_PROJECT_DIR/$_WEB_ROOT/sites
     # The first requests of a fresh site build its caches and can outlast the browser's 30 s:
