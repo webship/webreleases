@@ -130,7 +130,7 @@ stylelint:
     - php $CI_PROJECT_DIR/vendor/bin/dr ex:install olivero --yes
     - php $CI_PROJECT_DIR/vendor/bin/dr config:set system.theme default olivero -n
     # Standard no longer ships the /node front page view: open on a published Basic page.
-    - php $CI_PROJECT_DIR/vendor/bin/dr php:eval '$n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
+    - php $CI_PROJECT_DIR/vendor/bin/dr php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # `dr install` names the first account admin; give it the suite's name.
     - php $CI_PROJECT_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername(getenv("DRUPAL_ADMIN_USER")); $u->setEmail(getenv("DRUPAL_ADMIN_MAIL")); $u->save();'
     # ── Webpage module compatibility ────────────────────────────────────────
