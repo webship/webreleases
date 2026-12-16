@@ -5,6 +5,7 @@ install:
   - path
   - pathauto
   - text
+  - text_with_summary
   - link
   - image
   - node

@@ -11,6 +11,7 @@ dependencies:
     - media
     - node
     - text
+    - text_with_summary
     - user
 id: products
 label: Products

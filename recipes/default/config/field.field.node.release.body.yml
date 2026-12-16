@@ -6,6 +6,7 @@ dependencies:
     - node.type.release
   module:
     - text
+    - text_with_summary
 id: node.release.body
 field_name: body
 entity_type: node

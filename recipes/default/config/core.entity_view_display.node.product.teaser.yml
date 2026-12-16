@@ -11,6 +11,7 @@ dependencies:
     - layout_discovery
     - manage_display
     - text
+    - text_with_summary
 third_party_settings:
   layout_builder:
     enabled: true
