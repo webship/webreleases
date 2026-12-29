@@ -38,10 +38,10 @@
         "composer/installers": "^1 || ^2",
         "drupal/core-composer-scaffold": "^11.4 || ^12",
         "cweagans/composer-patches": "~1.0",
-        "drupal/core-recommended": "~11.4.0",
-        "drupal/core-dev": "~11.4.0",
+        "drupal/core-recommended": "^11.4 || ^12",
+        "drupal/core-dev": "^11.4 || ^12",
         "php-parallel-lint/php-parallel-lint": "^1.2",
-        "drush/drush": "^13.7"
+        "drush/drush": "^13.7 || ^15"
     },
     "conflict": {
         "phpunit/phpunit": ">=11.5.29 <11.5.31",
