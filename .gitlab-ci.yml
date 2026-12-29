@@ -167,7 +167,9 @@ stylelint:
     # node.field_image (type: image) collides with webreleases' own
     # field.storage.node.field_image (type: entity_reference, media), since
     # field storage machine names are per-entity-type, not per-bundle.
-    - php $CI_PROJECT_DIR/vendor/bin/dr recipe:apply $CI_PROJECT_DIR/$_WEB_ROOT/core/recipes/page_content_type -n
+    # Drupal 12 core no longer ships the page_content_type recipe: apply the copy in
+    # tests/fixtures (the same Basic page, with a core Long text body) when core has none.
+    - R=$CI_PROJECT_DIR/$_WEB_ROOT/core/recipes/page_content_type; test -d $R || R=$CI_PROJECT_DIR/tests/fixtures/page_content_type; php $CI_PROJECT_DIR/vendor/bin/dr recipe:apply $R -n
     # ── Module install ──────────────────────────────────────────────────────
     - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webreleases --yes
     - php $CI_PROJECT_DIR/vendor/bin/dr cache:rebuild
